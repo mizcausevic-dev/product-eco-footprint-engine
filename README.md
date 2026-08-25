@@ -24,7 +24,7 @@ The Pages preview is intentionally explicit about its boundary: it does not send
 
 ## Local setup
 
-Requirements: Node.js 20.9 or newer and npm.
+Requirements: Node.js 22 or newer and npm.
 
 ```powershell
 Set-Location -LiteralPath "C:\Users\chaus\OneDrive\Documents\ChatGPT\Multimodal Impact Translators"

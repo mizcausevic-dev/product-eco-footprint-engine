@@ -19,6 +19,7 @@ Recorded 2026-08-25 in `C:\Users\chaus\OneDrive\Documents\ChatGPT\Multimodal Imp
 | GitHub Pages build | `GITHUB_ACTIONS=true npm run build:preview` | Passed, repository-prefixed asset paths emitted |
 | Pages text estimate | Local Vite preview, `cotton t-shirt` | Passed, deterministic proxy rendered with explicit static-mode warning |
 | Pages workflow | `actionlint .github/workflows/pages.yml` | Passed, exit 0; action dependencies pinned to commit SHAs |
+| First Pages run | GitHub Actions run `32910645438` | Failed at `npm ci`; exposed Node 20 engine mismatch and missing Linux optional lock entries; remediation applied before rerun |
 | Keyboard/semantics | Browser DOM roles and labels | Passed for mode controls, combobox, input, actions, and result region |
 | Reduced motion | CSS media rule inspection | Implemented |
 | Production rate limit | Source and API test environment | Implemented; live Upstash not exercised |
