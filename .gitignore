@@ -7,6 +7,7 @@
 
 # production
 /dist
+/dist-preview
 
 # local configuration and secrets
 .env

@@ -1,6 +1,6 @@
 # QA matrix
 
-Recorded 2026-08-22 in `C:\Users\chaus\OneDrive\Documents\ChatGPT\Multimodal Impact Translators`.
+Recorded 2026-08-25 in `C:\Users\chaus\OneDrive\Documents\ChatGPT\Multimodal Impact Translators`.
 
 | Surface | Evidence | Status |
 |---|---|---|
@@ -16,12 +16,15 @@ Recorded 2026-08-22 in `C:\Users\chaus\OneDrive\Documents\ChatGPT\Multimodal Imp
 | Canvas export | Browser click produced no console error; PNG Blob, filename, and anchor click covered by unit test | Passed in unit test; in-app browser did not expose the download event |
 | Desktop visual | 1536x1024 in-app browser | Passed with evidence screenshot |
 | Mobile visual | 390x844 in-app browser | Passed, no horizontal overflow |
+| GitHub Pages build | `GITHUB_ACTIONS=true npm run build:preview` | Passed, repository-prefixed asset paths emitted |
+| Pages text estimate | Local Vite preview, `cotton t-shirt` | Passed, deterministic proxy rendered with explicit static-mode warning |
+| Pages workflow | `actionlint .github/workflows/pages.yml` | Passed, exit 0; action dependencies pinned to commit SHAs |
 | Keyboard/semantics | Browser DOM roles and labels | Passed for mode controls, combobox, input, actions, and result region |
 | Reduced motion | CSS media rule inspection | Implemented |
 | Production rate limit | Source and API test environment | Implemented; live Upstash not exercised |
 | OpenAI structured output | Typecheck and source inspection | Implemented; live credentials absent |
 | Climatiq/Open Food Facts | Source validation against official docs | Implemented; live credential/barcode path not exercised |
 | Dependency audit | `npm audit --omit=dev` | One high-severity Next.js 14 framework blocker remains |
-| Live deployment | Not authorized or requested | Not run |
+| Live deployment | Authorized 2026-08-25 | Pending workflow deployment and live-boundary verification |
 
 Do not convert implemented-only rows into verified provider claims until a credentialed preview is exercised.

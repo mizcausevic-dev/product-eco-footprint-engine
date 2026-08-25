@@ -1,7 +1,6 @@
 "use client";
 
 import { Camera, CircleHelp, FileText, Leaf, LoaderCircle, LockKeyhole, WifiOff } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Dropzone } from "@/components/dropzone";
 import { ResultsDashboard } from "@/components/results-dashboard";
@@ -14,6 +13,7 @@ type EstimateResult = Extract<EstimateApiResponse, { status: "estimate" }>;
 
 const MAX_BYTES = 4.5 * 1024 * 1024;
 const ACCEPTED_TYPES = new Set(["image/jpeg", "image/png", "image/heic", "image/heif"]);
+const STATIC_DEMO = process.env.NEXT_PUBLIC_STATIC_DEMO === "true";
 
 export function FootprintApp() {
   const [mode, setMode] = useState<Mode>("photo");
@@ -98,6 +98,26 @@ export function FootprintApp() {
     if (selectedClarification) setClarification(null);
 
     try {
+      if (STATIC_DEMO) {
+        const estimate = getStaticMedian(query || "consumer product");
+        setResult({
+          status: "estimate",
+          estimate,
+          meta: {
+            mode: "static",
+            sources: [{ provider: "Static median", label: "GitHub Pages category proxy" }],
+            warnings: [
+              mode === "photo"
+                ? "This public preview prepared your photo locally but did not send it to a recognition provider. Add text context for a more relevant category proxy."
+                : "This public preview uses a deterministic local category proxy. The live multimodal API is not connected on GitHub Pages."
+            ],
+            requestId: crypto.randomUUID()
+          }
+        });
+        setClarification(null);
+        return;
+      }
+
       let response: Response;
       if (mode === "photo" && file) {
         const body = new FormData();
@@ -154,7 +174,7 @@ export function FootprintApp() {
   return (
     <main className="min-h-screen bg-chalk px-4 pb-10 pt-4 sm:px-6 lg:px-8">
       <header className="mx-auto flex max-w-[1480px] items-center justify-between border-b border-line px-1 pb-4 pt-1 sm:px-3">
-        <Link href="/" className="font-display text-[2rem] font-bold tracking-[-0.04em] text-ink">Footprint</Link>
+        <a href={STATIC_DEMO ? "./" : "/"} className="font-display text-[2rem] font-bold tracking-[-0.04em] text-ink">Footprint</a>
         <a href="#method" className="inline-flex min-h-11 items-center gap-2 px-2 text-sm font-medium text-ink/75 underline-offset-4 hover:text-moss hover:underline">
           <CircleHelp className="h-5 w-5" /> <span className="hidden sm:inline">How estimates work</span>
         </a>
@@ -168,6 +188,12 @@ export function FootprintApp() {
           <p className="mt-5 max-w-xl text-[16px] leading-7 text-ink/70">
             Drop a photo or name an everyday item. We’ll turn lifecycle estimates into comparisons you can actually feel.
           </p>
+
+          {STATIC_DEMO ? (
+            <div className="mt-5 rounded-[10px] border border-lake/25 bg-lake/5 px-4 py-3 text-sm leading-6 text-lake" role="status">
+              <strong>GitHub Pages preview:</strong> interactive local category proxies only. Photos stay in your browser; the live recognition API is not connected here.
+            </div>
+          ) : null}
 
           <div className="mt-7 grid grid-cols-2 rounded-[10px] border border-line bg-white p-1" role="group" aria-label="Input mode">
             <button type="button" aria-pressed={mode === "photo"} onClick={() => { setMode("photo"); setError(null); }} className={`inline-flex h-11 items-center justify-center gap-2 rounded-[7px] text-sm font-semibold transition focus:outline focus:outline-2 ${mode === "photo" ? "bg-moss text-white shadow-sm" : "text-ink/65 hover:bg-celery"}`}>
@@ -216,9 +242,9 @@ export function FootprintApp() {
       </section>
       <footer className="mx-auto flex max-w-[1480px] flex-col gap-4 border-t border-line px-2 py-6 text-xs text-ink/55 sm:flex-row sm:items-center sm:justify-between">
         <p>Directional estimates for better questions, not environmental certification.</p>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer"><Link href="/privacy" className="hover:text-moss hover:underline">Privacy</Link><Link href="/terms" className="hover:text-moss hover:underline">Terms</Link><a href="https://kineticgain.com" rel="noreferrer" target="_blank" className="hover:text-moss hover:underline">Kinetic Gain</a><a href="https://www.linkedin.com/company/kinetic-gain/" rel="noreferrer" target="_blank" className="hover:text-moss hover:underline">LinkedIn</a></nav>
+        <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer"><a href={STATIC_DEMO ? "#method" : "/privacy"} className="hover:text-moss hover:underline">{STATIC_DEMO ? "Method" : "Privacy"}</a><a href={STATIC_DEMO ? "https://github.com/mizcausevic-dev/product-eco-footprint-engine#accuracy-boundary" : "/terms"} className="hover:text-moss hover:underline">{STATIC_DEMO ? "Accuracy boundary" : "Terms"}</a><a href="https://kineticgain.com" rel="noreferrer" target="_blank" className="hover:text-moss hover:underline">Kinetic Gain</a><a href="https://www.linkedin.com/company/kinetic-gain/" rel="noreferrer" target="_blank" className="hover:text-moss hover:underline">LinkedIn</a></nav>
       </footer>
-      <style jsx global>{`@keyframes result-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }`}</style>
+      <style>{`@keyframes result-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }`}</style>
     </main>
   );
 }
