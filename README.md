@@ -2,7 +2,7 @@
 
 Footprint is a Next.js 14 consumer-product impact estimator. It accepts a photo or text description, validates the input at an Edge API boundary, and returns carbon, water, land, human comparisons, provenance, and a practical mitigation step.
 
-Status: the public GitHub Pages preview is configured to run deterministic local category proxies. The full Next.js API remains in this repository but requires a Next.js host and provider credentials. Live provider behavior was not exercised in this workspace because provider credentials are not configured.
+Status: the public GitHub Pages preview is live and runs deterministic local category proxies. The full Next.js API remains in this repository but requires a Next.js host and provider credentials. Live provider behavior was not exercised in this workspace because provider credentials are not configured.
 
 - Repository: <https://github.com/mizcausevic-dev/product-eco-footprint-engine>
 - Interactive preview: <https://mizcausevic-dev.github.io/product-eco-footprint-engine/>

@@ -34,7 +34,7 @@ Predicted options: licensed campaign widgets, usage-based API access, or a white
 
 ## Launch
 
-Resolve the Next.js 14 security blocker, configure production provider credentials, run a fixed evaluation set against qualified LCA references, deploy a preview, complete live boundary tests, then promote with rollback ready.
+The explicitly limited GitHub Pages preview is live at <https://mizcausevic-dev.github.io/product-eco-footprint-engine/>. It uses deterministic local category proxies and does not call the multimodal API. Before promoting the full API, resolve the Next.js 14 security blocker, configure production provider credentials, run a fixed evaluation set against qualified LCA references, complete live boundary tests, and prepare rollback.
 
 ## Post-launch improvement
 

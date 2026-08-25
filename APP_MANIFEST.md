@@ -3,8 +3,9 @@
 | Field | Value |
 |---|---|
 | Product | Footprint |
-| Status | Local release candidate |
-| Repository | `C:\Users\chaus\OneDrive\Documents\ChatGPT\Multimodal Impact Translators` |
+| Status | Public static preview live; full API is a local release candidate |
+| Repository | <https://github.com/mizcausevic-dev/product-eco-footprint-engine> |
+| Local checkout | `C:\Users\chaus\OneDrive\Documents\ChatGPT\Multimodal Impact Translators` |
 | Branch | `codex/product-eco-footprint-engine` |
 | Framework | Next.js 14.2.35, App Router |
 | Runtime | Edge for estimate and health APIs |
@@ -15,8 +16,8 @@
 | Max image | 4.5 MB after client processing |
 | Persistent storage | None |
 | Analytics | None |
-| Build output | `.next` |
-| Deployment | Not performed |
+| Build output | `.next` for the full app; `dist-preview` for GitHub Pages |
+| Deployment | <https://mizcausevic-dev.github.io/product-eco-footprint-engine/> via GitHub Actions |
 
 ## Routes
 

@@ -26,6 +26,8 @@ Recorded 2026-08-25 in `C:\Users\chaus\OneDrive\Documents\ChatGPT\Multimodal Imp
 | OpenAI structured output | Typecheck and source inspection | Implemented; live credentials absent |
 | Climatiq/Open Food Facts | Source validation against official docs | Implemented; live credential/barcode path not exercised |
 | Dependency audit | `npm audit --omit=dev` | One high-severity Next.js 14 framework blocker remains |
-| Live deployment | Authorized 2026-08-25 | Pending workflow deployment and live-boundary verification |
+| Live Pages deployment | GitHub Actions run `32911011406`, commit `adae873` | Passed, build and deploy jobs completed successfully |
+| Live HTTPS boundary | GitHub Pages plus direct asset checks | Passed, page, JavaScript, and CSS returned HTTP 200 with HTTPS enforced |
+| Live interactive flow | In-app browser at public URL, `cotton t-shirt` | Passed, result and proxy warning rendered with no console errors or warnings |
 
 Do not convert implemented-only rows into verified provider claims until a credentialed preview is exercised.

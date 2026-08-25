@@ -4,6 +4,19 @@
 
 Vercel or another platform that supports Next.js App Router Edge routes. The current artifact is not approved for production while it remains on Next.js 14.
 
+The limited static preview is deployed to GitHub Pages at <https://mizcausevic-dev.github.io/product-eco-footprint-engine/>. It deliberately uses local category proxies because GitHub Pages cannot run the Edge API or hold provider credentials.
+
+## GitHub Pages preview
+
+Push the current local branch to remote `main`:
+
+```powershell
+Set-Location -LiteralPath "C:\Users\chaus\OneDrive\Documents\ChatGPT\Multimodal Impact Translators"
+git push origin HEAD:main
+```
+
+`.github/workflows/pages.yml` builds `dist-preview` and deploys it through GitHub Actions. Roll back the preview by reverting the faulty commit and pushing the revert to `main`; the workflow will redeploy the previous behavior.
+
 ## Prerequisites
 
 1. Upgrade to a patched Next.js release and repeat verification.
@@ -21,7 +34,7 @@ npm run qa
 npx vercel
 ```
 
-No deployment command was executed in this session.
+The commands in this section are for a future full-API preview. They were not executed during the GitHub Pages release.
 
 ## Health and smoke checks
 
